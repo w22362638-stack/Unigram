@@ -597,6 +597,10 @@ void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
   }
 
   webrtc::AudioProcessing::Config apm_config = ap->GetConfig();
+  // Unigram: moderate microphone pre-amplification.
+  apm_config.pre_amplifier.enabled = true;
+  apm_config.pre_amplifier.fixed_gain_factor = 1.5f;
+
 
   if (options.echo_cancellation) {
     apm_config.echo_canceller.enabled = *options.echo_cancellation;
